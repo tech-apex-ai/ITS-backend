@@ -1,5 +1,7 @@
 # ITS-backend
 
+[![CI](https://github.com/tech-apex-ai/ITS-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/tech-apex-ai/ITS-backend/actions/workflows/ci.yml)
+
 Backend for the Intelligent Tutoring System (ITS): a FastAPI application with
 PostgreSQL, Neo4j and Valkey as its data stores.
 
@@ -160,3 +162,57 @@ is git-ignored and must never be committed. Production and shared
 environments must use their own strong credentials, supplied through the
 deployment platform's secret management. Moving to hosted databases only
 requires changing the connection variables, not application code.
+
+## Continuous Integration
+
+Continuous Integration (CI) means every change is checked automatically on a
+clean machine as soon as it is pushed, so broken code, style drift and stale
+dependency locks are caught before they reach a shared branch rather than on
+someone else's laptop.
+
+The workflow is [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+(workflow `CI`, job `lint-and-test`, Ubuntu, Python 3.12). It runs on:
+
+- every push to any branch, and
+- every pull request opened or updated against `main` or `develop`.
+
+| Gate | Command | Fails when |
+|------|---------|------------|
+| 1. Dependencies | `uv sync --locked` | `uv.lock` is out of date with `pyproject.toml` (`--locked`, unlike `--frozen`, checks this) |
+| 2. Lint | `uv run --locked ruff check .` | Ruff rules (`E`, `F`, `I`, `B`, `UP`) are violated, e.g. unused or unsorted imports |
+| 3. Format | `uv run --locked ruff format --check .` | Any file is not Ruff-formatted (CI reports, never rewrites) |
+| 4. Tests | `uv run --locked pytest -q` | Any unit test fails |
+
+CI needs no secrets, no `.env` and no Docker: settings fall back to defaults
+and database clients connect lazily, so importing the app opens no
+connections. Database integration tests (with service containers) are
+planned separately (Step 32); until then `/readyz` is verified manually.
+
+### Running the same checks locally
+
+```powershell
+uv lock --check
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest -q
+```
+
+To fix findings locally: `uv run ruff check . --fix` and `uv run ruff format .`;
+after editing dependencies, run `uv lock` and commit the updated `uv.lock`.
+
+### Inspecting a failed run
+
+GitHub → **Actions** tab → **CI** → select the run → job **lint-and-test** →
+expand the red step to see its log. The same status appears as a check on
+the commit and on the pull request. Fix locally, push again, and the
+workflow re-runs.
+
+### Protecting `main` and `develop`
+
+Once `lint-and-test` has run successfully at least once, a repository admin
+can make it mandatory: **Settings → Rules → Rulesets → New branch ruleset**
+(or **Settings → Branches → Add classic branch protection rule**), target the
+branch, and enable *Require a pull request before merging*, *Require status
+checks to pass* (select `lint-and-test`), *Block force pushes* and *Restrict
+deletions*. Merges into protected branches then require a green CI run.

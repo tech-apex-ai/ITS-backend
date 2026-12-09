@@ -1,0 +1,51 @@
+# Continuous Integration: lint, format check and unit tests on every push and
+# on pull requests into main/develop. No deployment, no secrets, no databases.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      # Matches .python-version (3.12).
+      - name: Set up Python
+        run: uv python install 3.12
+
+      # Gate 1: --locked fails if uv.lock is out of date with pyproject.toml
+      # (--frozen would skip that check). Installs the dev group (ruff, pytest).
+      - name: Install dependencies from lock file
+        run: uv sync --locked
+
+      # Gate 2
+      - name: Lint
+        run: uv run --locked ruff check .
+
+      # Gate 3: reports violations only; CI never rewrites code.
+      - name: Format check
+        run: uv run --locked ruff format --check .
+
+      # Gate 4: unit tests only; they need no .env and no live databases.
+      - name: Tests
+        run: uv run --locked pytest -q
