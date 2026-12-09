@@ -6,6 +6,9 @@ from app.core.config import settings
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
+    # Fail fast (seconds) instead of hanging when PostgreSQL is unreachable.
+    pool_timeout=5,
+    connect_args={"connect_timeout": 5},
 )
 
 SessionLocal = sessionmaker(

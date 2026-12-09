@@ -2,10 +2,21 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env")
+    # The root .env is shared with Docker Compose, so it also holds variables
+    # (e.g. POSTGRES_USER) that are not application settings; ignore those.
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore",
+    )
 
     app_name: str = "ITS backend"
-    database_url: str = "postgresql+psycopg://its:its@localhost:5432/its"
+    database_url: str = "postgresql+psycopg://its:its@127.0.0.1:5432/its"
+
+    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_user: str = "neo4j"
+    neo4j_password: str = ""
+
+    valkey_url: str = "redis://localhost:6379/0"
 
 
 settings = Settings()
