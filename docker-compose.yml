@@ -1,0 +1,99 @@
+# Local development databases for the ITS backend.
+# FastAPI runs directly on Windows; only the databases run in Docker.
+# Credentials come from the root .env (see .env.example).
+#
+# WARNING: `docker compose down -v` deletes the named volumes below and
+# all data stored in them. Use `docker compose stop` / `down` (without -v).
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: its-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          # Default shared_buffers (128 MB) fits comfortably for dev workloads.
+          memory: 512M
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: its-neo4j
+    environment:
+      # Applied only when the data volume is first initialised.
+      NEO4J_AUTH: ${NEO4J_USER:?set NEO4J_USER in .env}/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      # Fixed, small memory settings instead of Neo4j's heuristics, which
+      # size themselves from total host RAM (8 GB laptop).
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports:
+      - "127.0.0.1:7474:7474" # HTTP / Neo4j Browser
+      - "127.0.0.1:7687:7687" # Bolt (Python driver)
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      # Runs a real Cypher query over Bolt with the configured credentials,
+      # which proves the database is accepting authenticated queries (an HTTP
+      # check on 7474 can succeed before Bolt is ready). Credentials are read
+      # from the container's own NEO4J_AUTH (user/password).
+      test:
+        - CMD-SHELL
+        - >-
+          cypher-shell -a bolt://localhost:7687
+          -u "$${NEO4J_AUTH%%/*}" -p "$${NEO4J_AUTH#*/}"
+          "RETURN 1" > /dev/null 2>&1 || exit 1
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          # heap 512m + page cache 256m + JVM/native overhead.
+          memory: 1536M
+
+  valkey:
+    image: valkey/valkey:8
+    container_name: its-valkey
+    # maxmemory caps the dataset at 256 MB. "noeviction" means writes fail
+    # with an OOM error when full instead of silently deleting keys, so no
+    # application state disappears without notice.
+    command:
+      - valkey-server
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+volumes:
+  pg_data:
+  neo4j_data:
+  valkey_data:
