@@ -5,16 +5,20 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
 from app.core.db import Base
+from app.domain_model import models  # noqa: F401  (registers every table on Base.metadata)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
-# Source the database URL from application settings rather than alembic.ini.
+# Source the database URL from application settings rather than alembic.ini, so the
+# app and Alembic always target the same database. Tests may pass another URL (the
+# disposable test database) through config.attributes["database_url"].
 # "%" is escaped because Alembic's config parser treats it as interpolation syntax.
+database_url = config.attributes.get("database_url") or settings.database_url
 config.set_main_option(
     "sqlalchemy.url",
-    settings.database_url.replace("%", "%%"),
+    database_url.replace("%", "%%"),
 )
 
 # Interpret the config file for Python logging.
