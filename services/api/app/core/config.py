@@ -19,6 +19,14 @@ class Settings(BaseSettings):
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_user: str = "neo4j"
     neo4j_password: str = ""
+    # Explicit database for every session (Community Edition has one user database).
+    neo4j_database: str = "neo4j"
+    # Create/verify the published-graph schema (constraints + indexes) at app startup.
+    # Off by default: production credentials may not be allowed to change the schema;
+    # there the CLI (services/api/neo4j_schema_cli.py) is run as a deployment step.
+    neo4j_schema_auto_apply: bool = False
+    # Upper bound for waiting until the schema's indexes are ONLINE.
+    neo4j_schema_await_seconds: int = 60
 
     valkey_url: str = "redis://localhost:6379/0"
 

@@ -43,6 +43,9 @@ Copy-Item .env.example .env
 | `NEO4J_USER`        | Compose, App     | Must be `neo4j` for the official image                   |
 | `NEO4J_PASSWORD`    | Compose, App     | Neo4j password (8+ characters)                           |
 | `NEO4J_URI`         | App              | Bolt URI, `bolt://localhost:7687`                         |
+| `NEO4J_DATABASE`    | App, CLI         | Neo4j database used by every session (`neo4j`)           |
+| `NEO4J_SCHEMA_AUTO_APPLY` | App        | `true` locally: create/verify the Neo4j schema at startup; `false` in production (use `services/api/neo4j_schema_cli.py`) |
+| `APP_ENV`           | App, seed        | `development`, `test`, `staging` or `production`; the seed script runs only in development/test |
 | `VALKEY_URL`        | App              | `redis://localhost:6379/0` (Valkey speaks the Redis protocol) |
 
 Database credentials are applied only when a volume is **first** initialised.
@@ -86,12 +89,15 @@ docker exec -it its-valkey valkey-cli ping
 |----------------------------------------|-------------------------------------------------------------|
 | `services/api/app/core/config.py`      | `settings`: all connection settings, loaded from `.env`     |
 | `services/api/app/core/db.py`          | SQLAlchemy `engine`, `SessionLocal`, `Base`, `get_session`  |
-| `services/api/app/core/neo4j.py`       | Shared Neo4j `driver` (official `neo4j` package)            |
+| `services/api/app/core/neo4j.py`       | `create_driver()` for Neo4j (official `neo4j` package); the app's driver lives in `app.state.neo4j_driver` |
+| `services/api/app/core/neo4j_schema.py` | Neo4j constraints/indexes for published graphs: `apply_schema`, `verify_schema` |
 | `services/api/app/core/cache.py`       | Shared Valkey client `valkey` (`redis` package)             |
 
-Each client is created once per process with short connect timeouts and
-connects lazily, so the app starts even when Docker is not running. All three
-are closed in the FastAPI lifespan on shutdown. Schema changes for PostgreSQL
+Each client uses short connect timeouts and connects lazily, so the app starts
+even when Docker is not running. The Neo4j driver is created in the FastAPI
+lifespan; all three clients are closed there on shutdown. The Neo4j schema is
+applied by `uv run python services/api/neo4j_schema_cli.py` (or at startup when
+`NEO4J_SCHEMA_AUTO_APPLY=true`); see `docs/STEP_09_NEO4J_SCHEMA.md`. Schema changes for PostgreSQL
 go through Alembic (`migrations/`), never `create_all()`.
 
 ### Health versus readiness
@@ -111,7 +117,8 @@ the server after changing `.env`.
 | `GET /readyz`  | Are PostgreSQL, Neo4j and Valkey reachable? | Yes               |
 
 `/readyz` checks every database independently and returns 200 with
-`{"postgres": "ok", "neo4j": "ok", "valkey": "ok"}` when all are reachable,
+`{"postgres": "ok", "neo4j": "ok", "neo4j_schema": "ok", "valkey": "ok"}` when
+all are reachable and the Neo4j schema is verified (re-checked at most every 30 s),
 or 503 with the failing one(s) marked `"unavailable"`. The cause is logged
 by the server (e.g. `password authentication failed for user "its"`), with
 configured passwords scrubbed; it is never returned in the response.
