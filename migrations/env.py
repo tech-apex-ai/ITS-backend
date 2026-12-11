@@ -2,7 +2,9 @@ from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
+from sqlalchemy.engine import make_url
 
+import app.persistence.models  # noqa: F401  (registers the PoC tables on Base.metadata)
 from app.core.config import settings
 from app.core.db import Base
 
@@ -11,10 +13,23 @@ from app.core.db import Base
 config = context.config
 
 # Source the database URL from application settings rather than alembic.ini.
+# Tests pass their own URL through config.attributes["database_url"].
+database_url = config.attributes.get("database_url") or settings.database_url
+
+# PoC safety guard (branch poc/kg-draft-crud): experimental migrations may only
+# ever run against the isolated PoC databases, never the main "its" database.
+POC_DATABASES = {"its_poc", "its_poc_test"}
+_target_db = make_url(database_url).database
+if _target_db not in POC_DATABASES:
+    raise RuntimeError(
+        f"Refusing to run PoC migrations against database '{_target_db}'. "
+        f"Allowed: {sorted(POC_DATABASES)}. Is .env.poc present with POC_DATABASE_URL?"
+    )
+
 # "%" is escaped because Alembic's config parser treats it as interpolation syntax.
 config.set_main_option(
     "sqlalchemy.url",
-    settings.database_url.replace("%", "%%"),
+    database_url.replace("%", "%%"),
 )
 
 # Interpret the config file for Python logging.

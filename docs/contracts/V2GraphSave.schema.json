@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2GraphSave",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["expected_edit_revision", "content", "layout"],
+  "properties": {
+    "schema_version": { "const": 2, "default": 2 },
+    "expected_edit_revision": { "type": "integer", "minimum": 0 },
+    "title": { "type": ["string", "null"], "minLength": 1 },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/V2Node" }, "default": [] },
+        "edges": { "type": "array", "items": { "$ref": "#/$defs/V2Edge" }, "default": [] }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["viewport"],
+      "properties": {
+        "positions": {
+          "type": "object",
+          "propertyNames": { "format": "uuid" },
+          "additionalProperties": { "$ref": "#/$defs/V2Position" },
+          "default": {}
+        },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "zoom"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "zoom": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "V2Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "kind": {
+          "enum": ["Curriculum", "DevelopmentDomain", "Area", "AbstractKnowledge", "ConcreteKnowledge",
+                   "Subject", "SkillFamily", "TransferableSkill", "GradeOrganisation", "GradeStage",
+                   "GradeLevel", "GradeSubject", "Topic", "Subtopic", "ContentItem", "SLO",
+                   "LearningSequence", "SequenceItem"]
+        },
+        "properties": { "type": "object", "default": {} },
+        "source_refs": { "type": "array", "items": { "type": "object" }, "default": [] }
+      }
+    },
+    "V2Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "kind"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "source": { "type": "string", "format": "uuid" },
+        "target": { "type": "string", "format": "uuid" },
+        "kind": {
+          "enum": ["HAS_DOMAIN", "HAS_AREA", "HAS_ABSTRACT_KNOWLEDGE", "SPECIALISED_AS", "HAS_SUBJECT",
+                   "HAS_TOPIC", "HAS_SKILL_FAMILY", "HAS_SKILL", "HAS_GRADE_ORGANISATION", "HAS_STAGE",
+                   "HAS_GRADE", "HAS_OFFERING", "FOR_SUBJECT", "HAS_SUBTOPIC", "INCLUDES_CONTENT",
+                   "HAS_SLO", "PRIMARY_TOPIC", "ANCHORED_IN", "COVERS", "PREREQUISITE_FOR",
+                   "HAS_SEQUENCE", "HAS_ITEM", "TARGETS_SLO"]
+        },
+        "properties": { "type": "object", "default": {} },
+        "source_refs": { "type": "array", "items": { "type": "object" }, "default": [] }
+      }
+    },
+    "V2Position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    }
+  }
+}

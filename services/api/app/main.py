@@ -11,7 +11,11 @@ from sqlalchemy.engine import make_url
 from app.core.cache import valkey
 from app.core.config import settings
 from app.core.db import engine
+from app.core.gateway import GatewayMiddleware
 from app.core.neo4j import driver
+from app.interface.dev_trace import dev_router
+from app.interface.errors import install_error_handlers
+from app.interface.router import catalog_router, kg_router
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +60,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
+
+# PoC (poc/kg-draft-crud): KG draft vertical slice, tested directly over HTTP.
+app.add_middleware(GatewayMiddleware)
+install_error_handlers(app)
+app.include_router(kg_router)
+app.include_router(catalog_router)
+if settings.poc_trace_enabled:
+    app.include_router(dev_router)
 
 
 @app.get("/healthz")

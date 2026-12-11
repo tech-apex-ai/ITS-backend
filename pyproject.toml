@@ -17,6 +17,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "jsonschema>=4.23",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -24,6 +25,11 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["services/api"]
 testpaths = ["tests"]
+# Live-database tests are opt-in (`pytest -m integration`); CI runs the rest.
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs the live PostgreSQL test database its_poc_test (PoC)",
+]
 
 [tool.ruff]
 line-length = 100

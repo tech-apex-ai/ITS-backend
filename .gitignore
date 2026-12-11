@@ -12,3 +12,7 @@ __pycache__/
 htmlcov/
 *.sqlite3
 .idea/
+
+# PoC (poc/kg-draft-crud)
+!.env.poc.example
+backups/

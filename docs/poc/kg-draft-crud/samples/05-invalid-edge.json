@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "expected_edit_revision": 3,
+  "title": "Grade 6 fractions (demo)",
+  "content": {
+    "nodes": [
+      {
+        "id": "a0000000-0000-4000-8000-000000000001",
+        "kind": "Subject",
+        "properties": {
+          "name": "Mathematics"
+        }
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000002",
+        "kind": "Topic",
+        "properties": {
+          "name": "Fractions and operations"
+        }
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000003",
+        "kind": "Subtopic",
+        "properties": {
+          "name": "Adding fractions"
+        }
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000004",
+        "kind": "SLO",
+        "properties": {
+          "slo_id": "SLO-MATH-003",
+          "statement": "Understand a fraction as part of a whole",
+          "bloom": {
+            "level": 2,
+            "verb": "understand"
+          }
+        },
+        "source_refs": [
+          {
+            "document": "Grade 6 Mathematics Curriculum (demo)",
+            "page": 12,
+            "section": "3.1"
+          }
+        ]
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000005",
+        "kind": "SLO",
+        "properties": {
+          "slo_id": "SLO-MATH-004",
+          "statement": "Add fractions with unlike denominators"
+        },
+        "source_refs": [
+          {
+            "document": "Grade 6 Mathematics Curriculum (demo)",
+            "page": 14,
+            "section": "3.3"
+          }
+        ]
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000006",
+        "kind": "ContentItem",
+        "properties": {
+          "name": "Fraction strips activity",
+          "tags": [
+            "hands-on"
+          ]
+        }
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000007",
+        "kind": "SLO",
+        "properties": {
+          "slo_id": "SLO-MATH-005",
+          "statement": "Subtract unlike fractions"
+        },
+        "source_refs": [
+          {
+            "document": "Grade 6 Mathematics Curriculum (demo)",
+            "page": 16
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0000000-0000-4000-8000-000000000001",
+        "source": "a0000000-0000-4000-8000-000000000001",
+        "target": "a0000000-0000-4000-8000-000000000002",
+        "kind": "HAS_TOPIC"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000002",
+        "source": "a0000000-0000-4000-8000-000000000002",
+        "target": "a0000000-0000-4000-8000-000000000003",
+        "kind": "HAS_SUBTOPIC"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000003",
+        "source": "a0000000-0000-4000-8000-000000000003",
+        "target": "a0000000-0000-4000-8000-000000000004",
+        "kind": "HAS_SLO"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000004",
+        "source": "a0000000-0000-4000-8000-000000000003",
+        "target": "a0000000-0000-4000-8000-000000000005",
+        "kind": "HAS_SLO"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000005",
+        "source": "a0000000-0000-4000-8000-000000000004",
+        "target": "a0000000-0000-4000-8000-000000000005",
+        "kind": "PREREQUISITE_FOR",
+        "properties": {
+          "strength": "required"
+        }
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000006",
+        "source": "a0000000-0000-4000-8000-000000000003",
+        "target": "a0000000-0000-4000-8000-000000000006",
+        "kind": "INCLUDES_CONTENT"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000007",
+        "source": "a0000000-0000-4000-8000-000000000005",
+        "target": "a0000000-0000-4000-8000-000000000006",
+        "kind": "COVERS",
+        "source_refs": [
+          {
+            "document": "Grade 6 Mathematics Curriculum (demo)",
+            "page": 15
+          }
+        ]
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000008",
+        "source": "a0000000-0000-4000-8000-000000000005",
+        "target": "a0000000-0000-4000-8000-000000000007",
+        "kind": "PREREQUISITE_FOR"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-0000000000ff",
+        "source": "a0000000-0000-4000-8000-000000000005",
+        "target": "a0000000-0000-4000-8000-0000000000ff",
+        "kind": "COVERS"
+      }
+    ]
+  },
+  "layout": {
+    "positions": {
+      "a0000000-0000-4000-8000-000000000001": {
+        "x": 0,
+        "y": 0
+      },
+      "a0000000-0000-4000-8000-000000000002": {
+        "x": 260,
+        "y": 0
+      },
+      "a0000000-0000-4000-8000-000000000003": {
+        "x": 520,
+        "y": 0
+      },
+      "a0000000-0000-4000-8000-000000000004": {
+        "x": 780,
+        "y": -120.5
+      },
+      "a0000000-0000-4000-8000-000000000005": {
+        "x": 780,
+        "y": 120.5
+      },
+      "a0000000-0000-4000-8000-000000000006": {
+        "x": 1040,
+        "y": 120.5
+      },
+      "a0000000-0000-4000-8000-000000000007": {
+        "x": 1040,
+        "y": 300
+      }
+    },
+    "viewport": {
+      "x": -40,
+      "y": 25,
+      "zoom": 0.8
+    }
+  }
+}
