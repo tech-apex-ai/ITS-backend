@@ -1,0 +1,2378 @@
+{
+  "fixture_version": 1,
+  "description": "Development seed data: the Cambridge Primary Science 0097 learning objectives (Stages 1-6), converted from the published Curriculum Framework. Development and demonstration use only; never loaded automatically and never into production.",
+  "source": {
+    "document": "Cambridge Primary Science 0097 Curriculum Framework",
+    "publisher": "Cambridge Assessment International Education",
+    "version": "1",
+    "published": "September 2020",
+    "first_teaching": "September 2021",
+    "copyright": "UCLES September 2020",
+    "conversion": "Text extracted from the PDF (pages 14-29); learning objective codes, wording, strands and sub-strands kept verbatim. Bloom levels are not given by the framework and are therefore left unset."
+  },
+  "curriculum": {
+    "key": "cambridge-primary-science-0097",
+    "name": "Cambridge Primary Science",
+    "syllabus_code": "0097",
+    "pathway_stage": {
+      "name": "Cambridge Primary",
+      "typical_ages": "5-11"
+    }
+  },
+  "subjects": [
+    {
+      "code": "SCI",
+      "name": "Science",
+      "grades": [
+        {
+          "level": 1,
+          "name": "Stage 1",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "1TWSp.01",
+                      "title": "Ask questions about the world around us and talk about how to find answers.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1TWSp.02",
+                      "title": "Make predictions about what they think will happen.",
+                      "page": 14
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "1TWSc.01",
+                      "title": "Sort and group objects, materials and living things based on observations of the similarities and differences between them.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1TWSc.02",
+                      "title": "Use given equipment appropriately.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1TWSc.03",
+                      "title": "Take measurements in non-standard units.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1TWSc.04",
+                      "title": "Follow instructions safely when doing practical work.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1TWSc.05",
+                      "title": "Collect and record observations and/or measurements by annotating images and completing simple tables.",
+                      "page": 14
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "1TWSa.01",
+                      "title": "Describe what happened during an enquiry and if it matched predictions.",
+                      "page": 14
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "1Bs.01",
+                      "title": "Recognise and name the major parts of familiar flowering plants (limited to roots, leaves, stems and flowers).",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Bs.02",
+                      "title": "Identify the senses (limited to sight, hearing, taste, smell and touch) and what they detect, linking each to the correct body part.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Bs.03",
+                      "title": "Recognise and name the major external parts of the human body.",
+                      "page": 14
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "1Bp.01",
+                      "title": "Identify living things and things that have never been alive.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Bp.02",
+                      "title": "Know that animals, including humans, need air, water and suitable food to survive.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Bp.03",
+                      "title": "Know that plants need light and water to survive.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Bp.04",
+                      "title": "Describe how humans are similar to and different from each other.",
+                      "page": 14
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cm",
+                  "name": "Materials and their structure",
+                  "slos": [
+                    {
+                      "code": "1Cm.01",
+                      "title": "Identify, name, describe, sort and group common materials, including wood, plastic, metal, glass, rock, paper and fabric.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Cm.02",
+                      "title": "Understand the difference between an object and a material.",
+                      "page": 14
+                    }
+                  ]
+                },
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "1Cp.01",
+                      "title": "Understand that all materials have a variety of properties.",
+                      "page": 14
+                    },
+                    {
+                      "code": "1Cp.02",
+                      "title": "Describe common materials in terms of their properties.",
+                      "page": 14
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "1Cc.01",
+                      "title": "Describe how materials can be changed by physical action, e.g. stretching, compressing, bending and twisting.",
+                      "page": 14
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "1Pf.01",
+                      "title": "Explore, talk about and describe the movement of familiar objects.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1Pf.02",
+                      "title": "Describe pushes and pulls as forces.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1Pf.03",
+                      "title": "Explore that some objects float and some sink.",
+                      "page": 15
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "1Ps.01",
+                      "title": "Identify different sources of sound.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1Ps.02",
+                      "title": "Explore that as sound travels from a source it becomes quieter.",
+                      "page": 15
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "1Pe.01",
+                      "title": "Identify things that require electricity to work.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1Pe.02",
+                      "title": "Explore, talk about and describe what happens when magnets approach and touch different materials.",
+                      "page": 15
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "1ESp.01",
+                      "title": "Know that Earth is mostly covered in water.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1ESp.02",
+                      "title": "Describe land as being made of rock and soil.",
+                      "page": 15
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "1ESs.01",
+                      "title": "Know that Earth is the planet on which we live.",
+                      "page": 15
+                    },
+                    {
+                      "code": "1ESs.02",
+                      "title": "Describe the Sun as a source of heat and light, and as one of many stars.",
+                      "page": 15
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "1SIC.01",
+                  "title": "Talk about how some of the scientific knowledge and thinking now was different in the past.",
+                  "page": 15
+                },
+                {
+                  "code": "1SIC.02",
+                  "title": "Talk about how science explains how objects they use, or know about, work.",
+                  "page": 15
+                },
+                {
+                  "code": "1SIC.03",
+                  "title": "Know that everyone uses science and identify people who use science professionally.",
+                  "page": 15
+                },
+                {
+                  "code": "1SIC.04",
+                  "title": "Talk about how science helps us understand our effect on the world around us.",
+                  "page": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "name": "Stage 2",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSm",
+                  "name": "Models and representations",
+                  "slos": [
+                    {
+                      "code": "2TWSm.01",
+                      "title": "Know that a model represents an object or idea in a clear way.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSm.02",
+                      "title": "Make and use a physical model of a familiar system or idea.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSm.03",
+                      "title": "Describe the difference between a diagram and a picture.",
+                      "page": 16
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "2TWSp.01",
+                      "title": "Ask questions about the world around us and talk about how to find answers.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSp.02",
+                      "title": "Make predictions about what they think will happen.",
+                      "page": 16
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "2TWSc.01",
+                      "title": "Sort and group objects, materials and living things based on observations of the similarities and differences between them.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSc.02",
+                      "title": "Use given equipment appropriately.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSc.03",
+                      "title": "Take measurements in non-standard units.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSc.04",
+                      "title": "Follow instructions safely when doing practical work.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSc.05",
+                      "title": "Use a given secondary information source to find an answer to a question.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSc.06",
+                      "title": "Collect and record observations and/or measurements by annotating images and completing simple tables.",
+                      "page": 16
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "2TWSa.01",
+                      "title": "Describe what happened during an enquiry and if it matched their predictions.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSa.02",
+                      "title": "Identify simple patterns in results, e.g. increasing and decreasing patterns.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2TWSa.03",
+                      "title": "Present and interpret results using tables and block graphs.",
+                      "page": 16
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "2Bs.01",
+                      "title": "Compare how animals, including humans, are similar and different in their external body parts and skin covering.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Bs.02",
+                      "title": "Identify the different types of human teeth, explain how they are suited to their functions and describe how to care for teeth.",
+                      "page": 16
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "2Bp.01",
+                      "title": "Know that humans need to manage diet, maintain hygiene and move regularly to be healthy.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Bp.02",
+                      "title": "Describe what illness is and describe the common signs of illness in humans.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Bp.03",
+                      "title": "Describe how the offspring of animals, including humans, change as they become older.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Bp.04",
+                      "title": "Know that animals, including humans, produce offspring that have a combination of features from their parents.",
+                      "page": 16
+                    }
+                  ]
+                },
+                {
+                  "code": "Be",
+                  "name": "Ecosystems",
+                  "slos": [
+                    {
+                      "code": "2Be.01",
+                      "title": "Know that an environment in which a plant or animal naturally lives is its habitat.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Be.02",
+                      "title": "Know that different habitats contain different plants and animals.",
+                      "page": 16
+                    },
+                    {
+                      "code": "2Be.03",
+                      "title": "Identify similarities and differences between local environments in terms of hot, cold, dry, wet, many plants, few plants, many animals and few animals.",
+                      "page": 16
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cm",
+                  "name": "Materials and their structure",
+                  "slos": [
+                    {
+                      "code": "2Cm.01",
+                      "title": "Understand that some materials occur naturally and others are manufactured.",
+                      "page": 17
+                    }
+                  ]
+                },
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "2Cp.01",
+                      "title": "Describe a property as a characteristic of a material and understand that materials can have more than one property.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Cp.02",
+                      "title": "Explain why materials are chosen for specific purposes on the basis of their properties.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Cp.03",
+                      "title": "Know that materials can be tested to determine their properties.",
+                      "page": 17
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "2Cc.01",
+                      "title": "Know that some changes can turn a material into a different material.",
+                      "page": 17
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "2Pf.01",
+                      "title": "Know that forces can change the movement of an object.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Pf.02",
+                      "title": "Know that forces can change the shape of an object.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Pf.03",
+                      "title": "Recognise that things will only speed up, slow down or change direction when something else causes them to do so.",
+                      "page": 17
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "2Ps.01",
+                      "title": "Know that there are many light sources, including the Sun.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Ps.02",
+                      "title": "Know that darkness is the absence of light.",
+                      "page": 17
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "2Pe.01",
+                      "title": "Identify how we use electricity and describe how to be safe with it.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Pe.02",
+                      "title": "Recognise the components of simple circuits (limited to cells, wires and lamps).",
+                      "page": 17
+                    },
+                    {
+                      "code": "2Pe.03",
+                      "title": "Explore the construction of simple series circuits (limited to cells, wires and lamps).",
+                      "page": 17
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "2ESp.01",
+                      "title": "Describe and compare different types of rock.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2ESp.02",
+                      "title": "Know rocks are extracted from the Earth in different ways, including from quarries, mines and riverbeds.",
+                      "page": 17
+                    },
+                    {
+                      "code": "2ESp.03",
+                      "title": "Know that human activity can affect the environment.",
+                      "page": 17
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "2ESs.01",
+                      "title": "Describe the apparent movement of the Sun during the day.",
+                      "page": 17
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "2SIC.01",
+                  "title": "Talk about how some of the scientific knowledge and thinking now was different in the past.",
+                  "page": 17
+                },
+                {
+                  "code": "2SIC.02",
+                  "title": "Talk about how science explains how objects they use, or know about, work.",
+                  "page": 17
+                },
+                {
+                  "code": "2SIC.03",
+                  "title": "Know that everyone uses science and identify people who use science professionally.",
+                  "page": 17
+                },
+                {
+                  "code": "2SIC.04",
+                  "title": "Talk about how science helps us understand our effect on the world around us.",
+                  "page": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "name": "Stage 3",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSm",
+                  "name": "Models and representations",
+                  "slos": [
+                    {
+                      "code": "3TWSm.01",
+                      "title": "Know that there are different types of models in science, including diagrams and physical models that we can touch.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSm.02",
+                      "title": "Make and use physical models.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSm.03",
+                      "title": "Draw a diagram to represent a real world situation and/or scientific idea.",
+                      "page": 18
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "3TWSp.01",
+                      "title": "Ask scientific questions that can be investigated.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSp.02",
+                      "title": "Know that there are five main types of scientific enquiry (research, fair testing, observing over time, identifying and classifying, and pattern seeking).",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSp.03",
+                      "title": "Make a prediction describing some possible outcomes of an enquiry.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSp.04",
+                      "title": "Identify risks and explain how to stay safe during practical work.",
+                      "page": 18
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "3TWSc.01",
+                      "title": "Use observations and tests to sort, group and classify objects.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSc.02",
+                      "title": "Choose equipment from a provided selection and use it appropriately.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSc.03",
+                      "title": "Take measurements in standard units, describing the advantage of standard units over non-standard units.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSc.04",
+                      "title": "Carry out practical work safely.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSc.05",
+                      "title": "Use secondary information sources to research an answer to a question.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSc.06",
+                      "title": "Collect and record observations and/or measurements in tables and diagrams.",
+                      "page": 18
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "3TWSa.01",
+                      "title": "Identify whether results support, or do not support, a prediction.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSa.02",
+                      "title": "Describe simple patterns in results.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSa.03",
+                      "title": "Make a conclusion from results and relate it to the scientific question being investigated.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3TWSa.04",
+                      "title": "Present and interpret results using tables and bar charts.",
+                      "page": 18
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "3Bs.01",
+                      "title": "Describe the function of the major parts of flowering plants (limited to roots, leaves, stems and flowers).",
+                      "page": 18
+                    },
+                    {
+                      "code": "3Bs.02",
+                      "title": "Identify the distinguishing features of different groups of animals, including fish, reptiles, mammals, birds, amphibians and insects.",
+                      "page": 18
+                    },
+                    {
+                      "code": "3Bs.03",
+                      "title": "Identify some of the important organs in humans (limited to brain, heart, stomach, intestine and lungs) and describe their functions.",
+                      "page": 18
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "3Bp.01",
+                      "title": "Describe differences between things that are living, that were once alive and that have never lived.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Bp.02",
+                      "title": "Know that life processes common to plants and animals include nutrition, growth, movement and reproduction.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Bp.03",
+                      "title": "Know that plants need appropriate conditions, including temperature, light and water, to be healthy.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Bp.04",
+                      "title": "Describe and compare how the offspring of different animals grow into adults, including humans, birds, frogs and butterflies.",
+                      "page": 19
+                    }
+                  ]
+                },
+                {
+                  "code": "Be",
+                  "name": "Ecosystems",
+                  "slos": [
+                    {
+                      "code": "3Be.01",
+                      "title": "Identify and describe simple food chains, where plants are producers and animals are consumers of plants and/or other animals.",
+                      "page": 19
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cm",
+                  "name": "Materials and their structure",
+                  "slos": [
+                    {
+                      "code": "3Cm.01",
+                      "title": "Know that materials can be solids, liquids or gases.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Cm.02",
+                      "title": "Understand that a mixture contains two or more materials, where the materials can be physically separated.",
+                      "page": 19
+                    }
+                  ]
+                },
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "3Cp.01",
+                      "title": "Describe differences in the properties of solids and liquids.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Cp.02",
+                      "title": "Understand that materials, generally, retain their properties within a mixture.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Cp.03",
+                      "title": "Describe how to separate solid/solid mixtures based on the physical properties of the solids (processes involving dissolving are not required).",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Cp.04",
+                      "title": "Describe how to separate a mixture of an insoluble solid and a liquid.",
+                      "page": 19
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "3Cc.01",
+                      "title": "Know that when a solid dissolves in a liquid the solid is still present, and this is an example of mixing.",
+                      "page": 19
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "3Pf.01",
+                      "title": "Know that forces can be measured with a forcemeter.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Pf.02",
+                      "title": "Know that gravity on Earth is a force that pulls towards the centre of the Earth.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Pf.03",
+                      "title": "Know that friction is a force created between surfaces when they move against each other and it makes this movement harder.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Pf.04",
+                      "title": "Describe how smooth and rough surfaces can generate different amounts of friction.",
+                      "page": 19
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "3Ps.01",
+                      "title": "Investigate how light can pass through some materials and is blocked by others, and use the terms transparent, translucent and opaque.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Ps.02",
+                      "title": "Know that shadows are formed when light from a source is blocked by an object.",
+                      "page": 19
+                    },
+                    {
+                      "code": "3Ps.03",
+                      "title": "Investigate how the size of a shadow is affected by the position of the object and the position of the light source.",
+                      "page": 19
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "3Pe.01",
+                      "title": "Describe magnets as having a north pole and a south pole.",
+                      "page": 20
+                    },
+                    {
+                      "code": "3Pe.02",
+                      "title": "Describe how magnets interact when near each other, using the terms repel and attract.",
+                      "page": 20
+                    },
+                    {
+                      "code": "3Pe.03",
+                      "title": "Investigate how some materials are magnetic but many are not.",
+                      "page": 20
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "3ESp.01",
+                      "title": "Know that planet Earth is the source of all the materials we use and that many useful materials, including oil, natural gas and metals, come from or are found in rocks.",
+                      "page": 20
+                    },
+                    {
+                      "code": "3ESp.02",
+                      "title": "Know that fossils are impressions, or remains, of things that were once alive.",
+                      "page": 20
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "3ESs.01",
+                      "title": "Describe the regular change in the position and appearance of the Moon.",
+                      "page": 20
+                    },
+                    {
+                      "code": "3ESs.02",
+                      "title": "Describe the relative movement of the Earth and Moon.",
+                      "page": 20
+                    },
+                    {
+                      "code": "3ESs.03",
+                      "title": "Describe the Earth, Sun and Moon as approximately spherical.",
+                      "page": 20
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "3SIC.01",
+                  "title": "Talk about how some of the scientific knowledge and thinking now was different in the past.",
+                  "page": 20
+                },
+                {
+                  "code": "3SIC.02",
+                  "title": "Talk about how science explains how objects they use, or know about, work.",
+                  "page": 20
+                },
+                {
+                  "code": "3SIC.03",
+                  "title": "Know that everyone uses science and identify people who use science professionally.",
+                  "page": 20
+                },
+                {
+                  "code": "3SIC.04",
+                  "title": "Talk about how science helps us understand our effect on the world around us.",
+                  "page": 20
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "name": "Stage 4",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSm",
+                  "name": "Models and representations",
+                  "slos": [
+                    {
+                      "code": "4TWSm.01",
+                      "title": "Know that models are not fully representative of a real world situation and/or scientific idea.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSm.02",
+                      "title": "Use models to show relationships, quantities or scale.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSm.03",
+                      "title": "Draw a diagram to represent a real world situation and/or scientific idea.",
+                      "page": 21
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "4TWSp.01",
+                      "title": "Ask scientific questions that can be investigated.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSp.02",
+                      "title": "Know that there are five main types of scientific enquiry (research, fair testing, observing over time, identifying and classifying, and pattern seeking).",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSp.03",
+                      "title": "Make a prediction describing some possible outcomes of an enquiry.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSp.04",
+                      "title": "Identify variables that need to be taken into account when doing a fair test.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSp.05",
+                      "title": "Identify risks and explain how to stay safe during practical work.",
+                      "page": 21
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "4TWSc.01",
+                      "title": "Use observations and tests to sort, group and classify objects.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.02",
+                      "title": "Use keys to identify objects, materials and living things.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.03",
+                      "title": "Choose equipment from a provided selection and use it appropriately.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.04",
+                      "title": "Describe how repeated measurements and/or observations can give more reliable data.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.05",
+                      "title": "Take measurements in standard units, describing the advantage of standard units over non-standard units.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.06",
+                      "title": "Carry out practical work safely.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.07",
+                      "title": "Use secondary information sources to research an answer to a question.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSc.08",
+                      "title": "Collect and record observations and/or measurements in tables and diagrams.",
+                      "page": 21
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "4TWSa.01",
+                      "title": "Identify whether results support, or do not support, a prediction.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSa.02",
+                      "title": "Describe simple patterns in results.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSa.03",
+                      "title": "Make a conclusion from results and relate it to the scientific question being investigated.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4TWSa.04",
+                      "title": "Present and interpret results using tables, bar charts and dot plots.",
+                      "page": 21
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "4Bs.01",
+                      "title": "Identify some of the important bones in the human body (limited to skull, jaw, rib cage, hip, spine, leg bones and arm bones).",
+                      "page": 21
+                    },
+                    {
+                      "code": "4Bs.02",
+                      "title": "Know that bones move because pairs of muscles that are attached to them contract and relax.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4Bs.03",
+                      "title": "Describe some of the important functions of skeletons (limited to protecting and supporting organs, enabling movement and giving shape to the body).",
+                      "page": 21
+                    },
+                    {
+                      "code": "4Bs.04",
+                      "title": "Know that some animals have an exoskeleton.",
+                      "page": 21
+                    },
+                    {
+                      "code": "4Bs.05",
+                      "title": "Identify vertebrates as animals with a backbone and invertebrates as animals without a backbone.",
+                      "page": 21
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "4Bp.01",
+                      "title": "Know that medicines can be used to treat some illnesses, and describe how to use them safely.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Bp.02",
+                      "title": "Know that plants and animals can have infectious diseases, and vaccinations can prevent some infectious diseases of animals.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Bp.03",
+                      "title": "Know that plants and animals need energy to grow, live and be healthy, and plants get their energy from light while animals get their energy from eating plants or other animals.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Bp.04",
+                      "title": "Describe the importance of movement in maintaining human health.",
+                      "page": 22
+                    }
+                  ]
+                },
+                {
+                  "code": "Be",
+                  "name": "Ecosystems",
+                  "slos": [
+                    {
+                      "code": "4Be.01",
+                      "title": "Know that different animals are found in, and suited to, different habitats.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Be.02",
+                      "title": "Know plants and animals can survive in environments other than their habitats.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Be.03",
+                      "title": "Describe food chains as being made of producers and consumers, and classify consumers as herbivores, omnivores, carnivores, predators and/or prey.",
+                      "page": 22
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cm",
+                  "name": "Materials and their structure",
+                  "slos": [
+                    {
+                      "code": "4Cm.01",
+                      "title": "Describe the particle model for solids and liquids.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Cm.02",
+                      "title": "Understand the difference between materials, substances and particles.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Cm.03",
+                      "title": "Know that particles are in constant motion, even when in a solid.",
+                      "page": 22
+                    }
+                  ]
+                },
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "4Cp.01",
+                      "title": "Use the particle model to explain the properties of solids and liquids.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Cp.02",
+                      "title": "Describe and explain how some solids can behave like liquids (e.g. powders), referring to the particle model.",
+                      "page": 22
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "4Cc.01",
+                      "title": "Describe solidification/freezing and melting, using the particle model to describe the change of state.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Cc.02",
+                      "title": "Understand that the change of state of a substance is a physical process.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Cc.03",
+                      "title": "Know that some substances will react with another substance to produce one or more new substances and this is called a chemical reaction.",
+                      "page": 22
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "4Pf.01",
+                      "title": "Know that energy is present in all matter and in sound, light and heat.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Pf.02",
+                      "title": "Know that energy cannot be made, lost, used up or destroyed but it can be transferred.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Pf.03",
+                      "title": "Know that energy is required for any movement or action to happen.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Pf.04",
+                      "title": "Know that not all energy is transferred from one object to another, but often some energy during a process can be transferred to the surrounding environment and this can be detected as sound, light or temperature increase.",
+                      "page": 22
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "4Ps.01",
+                      "title": "Know that light travels in straight lines and this can be represented with ray diagrams.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Ps.02",
+                      "title": "Know that light can reflect off surfaces.",
+                      "page": 22
+                    },
+                    {
+                      "code": "4Ps.03",
+                      "title": "Describe how objects which are not light sources are seen.",
+                      "page": 22
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "4Pe.01",
+                      "title": "Know that an electrical device will not work if there is a break in the circuit.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4Pe.02",
+                      "title": "Describe how a simple switch is used to open and close a circuit.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4Pe.03",
+                      "title": "Describe how changing the number or type of components in a series circuit can make a lamp brighter or dimmer.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4Pe.04",
+                      "title": "Know some materials are good electrical conductors, especially metals, and some are good electrical insulators.",
+                      "page": 23
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "4ESp.01",
+                      "title": "Describe the model of the structure of the Earth which includes a core, a mantle and a crust.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4ESp.02",
+                      "title": "Describe common features of volcanoes and know they are found at breaks in the Earth's crust.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4ESp.03",
+                      "title": "Know that the Earth's crust moves and when parts move suddenly this is called an earthquake.",
+                      "page": 23
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "4ESs.01",
+                      "title": "Explain why the spinning of the Earth on its axis leads to the apparent movement of the Sun, night and day, and changes in shadows.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4ESs.02",
+                      "title": "Name the planets in the Solar System.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4ESs.03",
+                      "title": "Know that the Sun is at the centre of the Solar System.",
+                      "page": 23
+                    },
+                    {
+                      "code": "4ESs.04",
+                      "title": "Know that planetary systems can contain stars, planets, asteroids and comets.",
+                      "page": 23
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "4SIC.01",
+                  "title": "Describe how scientific knowledge and understanding changes over time through the use of evidence gained by enquiry.",
+                  "page": 23
+                },
+                {
+                  "code": "4SIC.02",
+                  "title": "Describe how science is used in their local area.",
+                  "page": 23
+                },
+                {
+                  "code": "4SIC.03",
+                  "title": "Use science to support points when discussing issues, situations or actions.",
+                  "page": 23
+                },
+                {
+                  "code": "4SIC.04",
+                  "title": "Identify people who use science, including professionally, in their area and describe how they use science.",
+                  "page": 23
+                },
+                {
+                  "code": "4SIC.05",
+                  "title": "Discuss how the use of science and technology can have positive and negative environmental effects on their local area.",
+                  "page": 23
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "name": "Stage 5",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSm",
+                  "name": "Models and representations",
+                  "slos": [
+                    {
+                      "code": "5TWSm.01",
+                      "title": "Know that a model presents an object, process or idea in a way that shows some of the important features.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSm.02",
+                      "title": "Use models, including diagrams, to represent and describe scientific phenomena and ideas.",
+                      "page": 24
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "5TWSp.01",
+                      "title": "Ask scientific questions and select appropriate scientific enquiries to use.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSp.02",
+                      "title": "Know the features of the five main types of scientific enquiry.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSp.03",
+                      "title": "Make predictions, referring to relevant scientific knowledge and understanding within familiar and unfamiliar contexts.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSp.04",
+                      "title": "Plan fair test investigations, identifying the independent, dependent and control variables.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSp.05",
+                      "title": "Describe risks when planning practical work and consider how to minimise them.",
+                      "page": 24
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "5TWSc.01",
+                      "title": "Sort, group and classify objects, materials and living things through testing, observation and using secondary information.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.02",
+                      "title": "Complete a key based on easily observed differences.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.03",
+                      "title": "Choose equipment to carry out an investigation and use it appropriately.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.04",
+                      "title": "Decide when observations and measurements need to be repeated to give more reliable data.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.05",
+                      "title": "Take appropriately accurate measurements.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.06",
+                      "title": "Carry out practical work safely.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.07",
+                      "title": "Use a range of secondary information sources to research and select relevant evidence to answer questions.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSc.08",
+                      "title": "Collect and record observations and/or measurements in tables and diagrams appropriate to the type of scientific enquiry.",
+                      "page": 24
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "5TWSa.01",
+                      "title": "Describe the accuracy of predictions, based on results.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSa.02",
+                      "title": "Describe patterns in results, including identifying any anomalous results.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSa.03",
+                      "title": "Make a conclusion from results informed by scientific understanding.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSa.04",
+                      "title": "Suggest how an investigation could be improved and explain any proposed changes.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5TWSa.05",
+                      "title": "Present and interpret results using tables, bar charts, dot plots and line graphs.",
+                      "page": 24
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "5Bs.01",
+                      "title": "Know that not all plants produce flowers.",
+                      "page": 24
+                    },
+                    {
+                      "code": "5Bs.02",
+                      "title": "Identify the parts of a flower (limited to petals, sepals, anthers, filaments, stamens, stigma, style, carpel, and ovary).",
+                      "page": 24
+                    },
+                    {
+                      "code": "5Bs.03",
+                      "title": "Describe the functions of the parts of a flower (limited to petals, anthers, stigma and ovary).",
+                      "page": 24
+                    },
+                    {
+                      "code": "5Bs.04",
+                      "title": "Describe the human digestive system, including the functions of the organs involved (limited to mouth, oesophagus, stomach, small intestine, large intestine and anus), and know that many vertebrates have a similar digestive system.",
+                      "page": 24
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "5Bp.01",
+                      "title": "Know that animals, including humans, need an adequate, balanced diet in order to be healthy.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Bp.02",
+                      "title": "Know the stages in the life cycle of a flowering plant.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Bp.03",
+                      "title": "Describe how flowering plants reproduce by pollination, fruit and seed production, and seed dispersal.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Bp.04",
+                      "title": "Describe seed germination and know that seeds, in general, require water and an appropriate temperature to germinate.",
+                      "page": 25
+                    }
+                  ]
+                },
+                {
+                  "code": "Be",
+                  "name": "Ecosystems",
+                  "slos": [
+                    {
+                      "code": "5Be.01",
+                      "title": "Describe how plants and animals are adapted to environments that are hot, cold, wet and/or dry.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Be.02",
+                      "title": "Describe how flowering plants are adapted to attract pollinators and promote seed dispersal.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Be.03",
+                      "title": "Describe the common adaptations of predator and prey animals.",
+                      "page": 25
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cm",
+                  "name": "Materials and their structure",
+                  "slos": [
+                    {
+                      "code": "5Cm.01",
+                      "title": "Use the particle model to describe solid, liquids (including solutions) and gases.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Cm.02",
+                      "title": "Understand that substances can be gaseous and know the common gases at room temperature (limited to oxygen, carbon dioxide, water (vapour), nitrogen and hydrogen).",
+                      "page": 25
+                    }
+                  ]
+                },
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "5Cp.01",
+                      "title": "Know that the ability of a solid to dissolve and the ability of a liquid to act as a solvent are properties of the solid and liquid.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Cp.02",
+                      "title": "Know the main properties of water (limited to boiling point, melting point, expands when it solidifies, and its ability to dissolve a range of substances) and know that water acts differently from many other substances.",
+                      "page": 25
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "5Cc.01",
+                      "title": "Describe the processes of evaporation and condensation, using the particle model and relating the processes to changes in temperature.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Cc.02",
+                      "title": "Understand that dissolving is a reversible process and investigate how to separate the solvent and solute after a solution is formed.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Cc.03",
+                      "title": "Investigate and describe the process of dissolving, and relate it to mixing.",
+                      "page": 25
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "5Pf.01",
+                      "title": "Identify a range of forces (limited to gravity, applied forces, normal forces, upthrust, friction, air resistance and water resistance).",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Pf.02",
+                      "title": "Know that an object may have multiple forces acting upon it, even when at rest.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Pf.03",
+                      "title": "Use force diagrams to show the name and direction of forces acting on an object.",
+                      "page": 25
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "5Ps.01",
+                      "title": "Investigate how sounds are made by vibrating sources.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Ps.02",
+                      "title": "Describe sounds in terms of high or low pitch and loud or quiet volume.",
+                      "page": 25
+                    },
+                    {
+                      "code": "5Ps.03",
+                      "title": "Investigate how to change the volume and pitch of sounds.",
+                      "page": 25
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "5Pe.01",
+                      "title": "Know the difference between a magnet and a magnetic material.",
+                      "page": 26
+                    },
+                    {
+                      "code": "5Pe.02",
+                      "title": "Know that forces act over a distance between magnets, and between a magnet and a magnetic material.",
+                      "page": 26
+                    },
+                    {
+                      "code": "5Pe.03",
+                      "title": "Know that magnets can have different magnetic strengths.",
+                      "page": 26
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "5ESp.01",
+                      "title": "Know that the Earth is surrounded by a layer of air called the atmosphere, which is a mixture of different gases (including nitrogen, carbon dioxide and oxygen).",
+                      "page": 26
+                    },
+                    {
+                      "code": "5ESp.02",
+                      "title": "Understand that most water on Earth is not pure and has dissolved substances in it.",
+                      "page": 26
+                    },
+                    {
+                      "code": "5ESp.03",
+                      "title": "Understand that pollution is the introduction of substances by humans that harm the environment and identify examples of pollution.",
+                      "page": 26
+                    }
+                  ]
+                },
+                {
+                  "code": "ESc",
+                  "name": "Cycles on Earth",
+                  "slos": [
+                    {
+                      "code": "5ESc.01",
+                      "title": "Describe the water cycle (limited to evaporation, condensation and precipitation).",
+                      "page": 26
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "5ESs.01",
+                      "title": "Describe the orbit of the Earth around the Sun (limited to slight ellipse, anticlockwise direction and the duration).",
+                      "page": 26
+                    },
+                    {
+                      "code": "5ESs.02",
+                      "title": "Describe how the tilt of the Earth can create different seasons in different places.",
+                      "page": 26
+                    },
+                    {
+                      "code": "5ESs.03",
+                      "title": "Know that a satellite is an object in space that orbits a larger object and a moon is a natural satellite that orbits a planet.",
+                      "page": 26
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "5SIC.01",
+                  "title": "Describe how scientific knowledge and understanding changes over time through the use of evidence gained by enquiry.",
+                  "page": 26
+                },
+                {
+                  "code": "5SIC.02",
+                  "title": "Describe how science is used in their local area.",
+                  "page": 26
+                },
+                {
+                  "code": "5SIC.03",
+                  "title": "Use science to support points when discussing issues, situations or actions.",
+                  "page": 26
+                },
+                {
+                  "code": "5SIC.04",
+                  "title": "Identify people who use science, including professionally, in their area and describe how they use science.",
+                  "page": 26
+                },
+                {
+                  "code": "5SIC.05",
+                  "title": "Discuss how the use of science and technology can have positive and negative environmental effects on their local area.",
+                  "page": 26
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "name": "Stage 6",
+          "strands": [
+            {
+              "code": "TWS",
+              "name": "Thinking and Working Scientifically",
+              "substrands": [
+                {
+                  "code": "TWSm",
+                  "name": "Models and representations",
+                  "slos": [
+                    {
+                      "code": "6TWSm.01",
+                      "title": "Describe how a model can help us understand and describe scientific phenomena and ideas.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSm.02",
+                      "title": "Use models, including diagrams, to represent and describe scientific phenomena and ideas.",
+                      "page": 27
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSp",
+                  "name": "Scientific enquiry: purpose and planning",
+                  "slos": [
+                    {
+                      "code": "6TWSp.01",
+                      "title": "Ask scientific questions and select appropriate scientific enquiries to use.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSp.02",
+                      "title": "Know the features of the five main types of scientific enquiry.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSp.03",
+                      "title": "Make predictions, referring to relevant scientific knowledge and understanding within familiar and unfamiliar contexts.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSp.04",
+                      "title": "Plan fair test investigations, identifying the independent, dependent and control variables.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSp.05",
+                      "title": "Describe risks when planning practical work and consider how to minimise them.",
+                      "page": 27
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSc",
+                  "name": "Carrying out scientific enquiry",
+                  "slos": [
+                    {
+                      "code": "6TWSc.01",
+                      "title": "Sort, group and classify objects, materials and living things through testing, observation and using secondary information.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.02",
+                      "title": "Complete a key based on easily observed differences.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.03",
+                      "title": "Choose equipment to carry out an investigation and use it appropriately.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.04",
+                      "title": "Decide when observations and measurements need to be repeated to give more reliable data.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.05",
+                      "title": "Take appropriately accurate measurements.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.06",
+                      "title": "Carry out practical work safely.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.07",
+                      "title": "Use a range of secondary information sources to research and select relevant evidence to answer questions.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSc.08",
+                      "title": "Collect and record observations and/or measurements in tables and diagrams appropriate to the type of scientific enquiry.",
+                      "page": 27
+                    }
+                  ]
+                },
+                {
+                  "code": "TWSa",
+                  "name": "Scientific enquiry: analysis, evaluation and conclusions",
+                  "slos": [
+                    {
+                      "code": "6TWSa.01",
+                      "title": "Describe the accuracy of predictions, based on results.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSa.02",
+                      "title": "Describe patterns in results, including identifying any anomalous results.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSa.03",
+                      "title": "Make a conclusion from results informed by scientific understanding.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSa.04",
+                      "title": "Suggest how an investigation could be improved and explain any proposed changes.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6TWSa.05",
+                      "title": "Present and interpret results using tables, bar charts, dot plots, line graphs and scatter graphs.",
+                      "page": 27
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "B",
+              "name": "Biology",
+              "substrands": [
+                {
+                  "code": "Bs",
+                  "name": "Structure and function",
+                  "slos": [
+                    {
+                      "code": "6Bs.01",
+                      "title": "Describe the human circulatory system in terms of the heart pumping blood through arteries, capillaries and veins, describe its function (limited to transporting oxygen, nutrients and waste) and know that many vertebrates have a similar circulatory system.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6Bs.02",
+                      "title": "Describe the human respiratory system in terms of oxygen from the air moving into the blood in the lungs and know that many vertebrates have a similar respiratory system.",
+                      "page": 27
+                    },
+                    {
+                      "code": "6Bs.03",
+                      "title": "Name the parts of the human reproductive system.",
+                      "page": 27
+                    }
+                  ]
+                },
+                {
+                  "code": "Bp",
+                  "name": "Life processes",
+                  "slos": [
+                    {
+                      "code": "6Bp.01",
+                      "title": "Describe the physical changes that take place during puberty in humans.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Bp.02",
+                      "title": "Know that some diseases can be caused by infection with viruses, bacteria, parasites or fungi that can be passed from one host to another.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Bp.03",
+                      "title": "Describe how good hygiene can control the spread of diseases transmitted in water, food and body fluids, and describe ways to avoid being bitten by insect vectors.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Bp.04",
+                      "title": "Know that humans have defence mechanisms against infectious diseases, including skin, stomach acid and mucus.",
+                      "page": 28
+                    }
+                  ]
+                },
+                {
+                  "code": "Be",
+                  "name": "Ecosystems",
+                  "slos": [
+                    {
+                      "code": "6Be.01",
+                      "title": "Interpret food webs and identify food chains within them.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Be.02",
+                      "title": "Know that some substances can be toxic and damage living things, and that these substances can move through a food chain/web.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Be.03",
+                      "title": "Identify the energy source of a food chain/web and describe how energy is transferred through a food chain/web.",
+                      "page": 28
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "C",
+              "name": "Chemistry",
+              "substrands": [
+                {
+                  "code": "Cp",
+                  "name": "Properties of materials",
+                  "slos": [
+                    {
+                      "code": "6Cp.01",
+                      "title": "Know that the temperature at which a substance changes state is a property of the substance.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cp.02",
+                      "title": "Know that gases have properties, including mass.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cp.03",
+                      "title": "Understand that electrical conductivity and thermal conductivity are properties of a substance.",
+                      "page": 28
+                    }
+                  ]
+                },
+                {
+                  "code": "Cc",
+                  "name": "Changes to materials",
+                  "slos": [
+                    {
+                      "code": "6Cc.01",
+                      "title": "Identify and describe physical changes that are reversible.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cc.02",
+                      "title": "Describe how temperature affects solids dissolving in liquids and relate it to the particle model.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cc.03",
+                      "title": "Describe the difference between boiling and evaporation.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cc.04",
+                      "title": "Understand that chemical reactions involve substances, called reactants, interacting to form new substances, called products.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Cc.05",
+                      "title": "Observe and describe the evidence that a chemical reaction has taken place (limited to a gas being produced, colour change and change in temperature).",
+                      "page": 28
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "P",
+              "name": "Physics",
+              "substrands": [
+                {
+                  "code": "Pf",
+                  "name": "Forces and energy",
+                  "slos": [
+                    {
+                      "code": "6Pf.01",
+                      "title": "Describe the difference between mass, measured in kilograms (kg), and weight, measured in newtons (N)",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Pf.02",
+                      "title": "Describe the effect of gravity and know that when gravity changes, the weight of an object changes but the mass does not.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Pf.03",
+                      "title": "Use force diagrams to show the name, size and direction of forces acting on an object.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Pf.04",
+                      "title": "Describe the effect of different forces on an object at rest and in motion.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Pf.05",
+                      "title": "Recognise that the mass and shape of an object can affect if it floats or sinks.",
+                      "page": 28
+                    }
+                  ]
+                },
+                {
+                  "code": "Ps",
+                  "name": "Light and sound",
+                  "slos": [
+                    {
+                      "code": "6Ps.01",
+                      "title": "Describe how a ray of light changes direction when it is reflected from a plane mirror.",
+                      "page": 28
+                    },
+                    {
+                      "code": "6Ps.02",
+                      "title": "Describe how a ray of light changes direction when it travels through different mediums and know that this is called refraction.",
+                      "page": 28
+                    }
+                  ]
+                },
+                {
+                  "code": "Pe",
+                  "name": "Electricity and magnetism",
+                  "slos": [
+                    {
+                      "code": "6Pe.01",
+                      "title": "Use diagrams and conventional symbols to represent, make and compare circuits that include cells, switches, lamps and buzzers.",
+                      "page": 29
+                    },
+                    {
+                      "code": "6Pe.02",
+                      "title": "Make simple circuits and compare the brightness of lamps in series and parallel circuits.",
+                      "page": 29
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ES",
+              "name": "Earth and Space",
+              "substrands": [
+                {
+                  "code": "ESp",
+                  "name": "Planet Earth",
+                  "slos": [
+                    {
+                      "code": "6ESp.01",
+                      "title": "Know that rocks can be classified as metamorphic, igneous and sedimentary, and describe the identifying features of each type of rock.",
+                      "page": 29
+                    },
+                    {
+                      "code": "6ESp.02",
+                      "title": "Describe the way fossils can form in sedimentary rocks.",
+                      "page": 29
+                    },
+                    {
+                      "code": "6ESp.03",
+                      "title": "Know that there are different types of soils and they can be classified based on their clay, sand and organic content.",
+                      "page": 29
+                    },
+                    {
+                      "code": "6ESp.04",
+                      "title": "Know that soil composition can change, which can support, or hinder, plant growth.",
+                      "page": 29
+                    }
+                  ]
+                },
+                {
+                  "code": "ESc",
+                  "name": "Cycles on Earth",
+                  "slos": [
+                    {
+                      "code": "6ESc.01",
+                      "title": "Describe the rock cycle and the formation of metamorphic, igneous and sedimentary rocks in terms of solidification, erosion, sedimentation, burial, metamorphism and melting.",
+                      "page": 29
+                    }
+                  ]
+                },
+                {
+                  "code": "ESs",
+                  "name": "Earth in space",
+                  "slos": [
+                    {
+                      "code": "6ESs.01",
+                      "title": "Describe the relative position and movement of the planets, the Moon and the Sun in the Solar System.",
+                      "page": 29
+                    },
+                    {
+                      "code": "6ESs.02",
+                      "title": "Observe and describe the changes in the appearance of the Moon over its monthly cycle.",
+                      "page": 29
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SIC",
+              "name": "Science in Context",
+              "slos": [
+                {
+                  "code": "6SIC.01",
+                  "title": "Describe how scientific knowledge and understanding changes over time through the use of evidence gained by enquiry.",
+                  "page": 29
+                },
+                {
+                  "code": "6SIC.02",
+                  "title": "Describe how science is used in their local area.",
+                  "page": 29
+                },
+                {
+                  "code": "6SIC.03",
+                  "title": "Use science to support points when discussing issues, situations or actions.",
+                  "page": 29
+                },
+                {
+                  "code": "6SIC.04",
+                  "title": "Identify people who use science, including professionally, in their area and describe how they use science.",
+                  "page": 29
+                },
+                {
+                  "code": "6SIC.05",
+                  "title": "Discuss how the use of science and technology can have positive and negative environmental effects on their local area.",
+                  "page": 29
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "demo_kg": {
+    "seed_key": "cambridge-primary-science-0097-demo",
+    "subject": "SCI",
+    "title": "Cambridge Primary Science 0097 (demo)",
+    "edges": [],
+    "edges_note": "Optional [source SLO code, target SLO code, kind] triples. The framework states no prerequisite relationships, so none are seeded; 'prerequisite' maps to PREREQUISITE_FOR and the legacy 'related' kind is excluded with a warning."
+  }
+}

@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "ITS backend"
+    # Deployment environment (APP_ENV): development, test, staging or production.
+    # Deliberately has no default: tools that are only safe in development (the seed
+    # script) refuse to run unless it is set explicitly.
+    app_env: str = ""
     database_url: str = "postgresql+psycopg://its:its@127.0.0.1:5432/its"
 
     neo4j_uri: str = "bolt://localhost:7687"
