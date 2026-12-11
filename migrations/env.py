@@ -3,9 +3,13 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+# Every model module must be imported so its tables are on Base.metadata.
+from app.audit import models as audit_models  # noqa: F401
+from app.core import models as core_models  # noqa: F401
 from app.core.config import settings
 from app.core.db import Base
-from app.domain_model import models  # noqa: F401  (registers every table on Base.metadata)
+from app.domain_model import models  # noqa: F401
+from app.notifications import models as notification_models  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

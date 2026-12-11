@@ -17,6 +17,7 @@ Knowledge Graph (one graph per subject, spanning all its grades)
         │             └─ (immutable semantic snapshots)
         ├── kg_layouts ─< kg_node_positions   (current visual layout, mutable)
         └─< kg_edit_history                    (one row per accepted edit)
+    kg_versions ─< reviews                     (approve / reject one exact version)
 
 Graph nodes are NOT catalog rows: an SLO node in a graph is identified by the
 frontend's UUID and may describe its catalog SLO in `properties`; there is no
@@ -28,9 +29,8 @@ migration (triggers are not part of SQLAlchemy metadata).
 """
 
 import uuid
-from collections.abc import Iterable
 from datetime import datetime
-from typing import Annotated, Any
+from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
@@ -44,12 +44,24 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
-    func,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.core.columns import (
+    ActorId,
+    CreatedAt,
+    JsonObject,
+    JsonObjectList,
+    UpdatedAt,
+    UUIDPk,
+    finite,
+    json_object,
+    json_object_array,
+    not_blank,
+    one_of,
+)
 from app.core.db import Base
 from app.domain_model.vocabulary import (
     GRAPH_SCHEMA_VERSION,
@@ -57,63 +69,9 @@ from app.domain_model.vocabulary import (
     ChangeType,
     NodeKind,
     RelationshipKind,
+    ReviewDecision,
     VersionStatus,
 )
-
-# --- reusable column definitions ------------------------------------------------------
-UUIDPk = Annotated[
-    uuid.UUID,
-    mapped_column(
-        primary_key=True,
-        default=uuid.uuid4,  # known to the ORM before INSERT
-        server_default=text("gen_random_uuid()"),  # also for plain SQL inserts
-    ),
-]
-CreatedAt = Annotated[
-    datetime,
-    mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now()),
-]
-UpdatedAt = Annotated[
-    datetime,
-    mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
-    ),
-]
-ActorId = Annotated[str, mapped_column(String(64), nullable=False)]
-JsonObject = Annotated[
-    dict[str, Any],
-    mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb")),
-]
-JsonObjectList = Annotated[
-    list[dict[str, Any]],
-    mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb")),
-]
-
-
-# --- reusable CHECK expressions -------------------------------------------------------
-def one_of(column: str, values: Iterable[str]) -> str:
-    return f"{column} IN ({', '.join(repr(str(v)) for v in values)})"
-
-
-def not_blank(column: str) -> str:
-    return f"length(btrim({column})) > 0"
-
-
-def finite(column: str) -> str:
-    # PostgreSQL float8 accepts NaN and ±Infinity, and treats NaN as larger than any
-    # number (so "zoom > 0" alone would accept NaN). Exclude them explicitly.
-    return f"{column} NOT IN ('NaN'::float8, 'Infinity'::float8, '-Infinity'::float8)"
-
-
-def json_object(column: str) -> str:
-    return f"jsonb_typeof({column}) = 'object'"
-
-
-def json_object_array(column: str) -> str:
-    return (
-        f"jsonb_typeof({column}) = 'array' AND "
-        f"NOT jsonb_path_exists({column}, '$[*] ? (@.type() != \"object\")')"
-    )
 
 
 # =====================================================================================
@@ -463,4 +421,41 @@ class KGEditHistory(Base):
             "title_snapshot IS NULL OR length(title_snapshot) >= 1", name="title_not_empty"
         ),
         CheckConstraint(json_object("layout_snapshot"), name="layout_snapshot_object"),
+    )
+
+
+# =====================================================================================
+# Review decisions (Step 7)
+# =====================================================================================
+class Review(Base):
+    """One reviewer's approval or rejection of ONE exact, immutable KG version.
+
+    A review of v2 says nothing about v3: versions never change, so the decision stays
+    attached to the content that was actually reviewed. RESTRICT (not CASCADE): versions
+    are never deleted (trigger), and a soft-deleted draft keeps its versions, so review
+    history can never be removed through them.
+    """
+
+    __tablename__ = "reviews"
+
+    id: Mapped[UUIDPk]
+    version_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("kg_versions.id", ondelete="RESTRICT"), index=True
+    )
+    # Plain UUID until the authentication task creates users (then: FK to users.id).
+    reviewer_id: Mapped[uuid.UUID] = mapped_column()
+    decision: Mapped[str] = mapped_column(String(10))
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[CreatedAt]
+
+    __table_args__ = (
+        CheckConstraint(one_of("decision", ReviewDecision), name="decision"),
+        # Roadmap rule: a rejection must explain itself.
+        CheckConstraint(
+            "decision = 'approved' OR comment IS NOT NULL", name="reject_needs_comment"
+        ),
+        # Strengthening: "" or "   " is not an explanation either.
+        CheckConstraint(
+            f"decision = 'approved' OR {not_blank('comment')}", name="reject_comment_not_blank"
+        ),
     )
