@@ -28,7 +28,8 @@ testpaths = ["tests"]
 # The default run (and CI) needs no database.
 addopts = "-m 'not integration'"
 markers = [
-    "integration: needs a live PostgreSQL test database (its_test)",
+    "integration: needs live databases (PostgreSQL its_test / its_seed_test, or Neo4j)",
+    "neo4j: needs the configured live Neo4j (run: uv run pytest -m neo4j)",
 ]
 
 [tool.ruff]
