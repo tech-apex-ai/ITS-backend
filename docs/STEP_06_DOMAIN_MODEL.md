@@ -328,6 +328,8 @@ The models use:
 - reusable `Annotated` column types: `UUIDPk`, `CreatedAt`, `UpdatedAt`, `ActorId`, `JsonObject`, `JsonObjectList`;
 - CHECK helpers `one_of`, `not_blank`, `finite`, `json_object` and `json_object_array`.
 
+(Step 7 moved these shared column types and helpers unchanged to `app/core/columns.py`, so that the audit and notifications modules do not depend on `domain_model`.)
+
 **Naming convention.** `Base.metadata` uses the agreed naming convention (`pk_`, `fk_`, `uq_`,
 `ck_`, `ix_`). Where the convention would give two constraints the same name (composite
 keys that share their first column), the model names them explicitly. A test asserts that

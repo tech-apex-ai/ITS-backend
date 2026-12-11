@@ -5,8 +5,11 @@ These run in CI. Database behaviour is tested in test_constraints.py (PostgreSQL
 
 from sqlalchemy import CheckConstraint, ForeignKeyConstraint, UniqueConstraint
 
+# Every model module, as migrations/env.py imports them.
+from app.audit import models as audit_models  # noqa: F401
+from app.core import models as core_models  # noqa: F401
 from app.core.db import NAMING, Base
-from app.domain_model import models  # noqa: F401  (registers the tables)
+from app.domain_model import models  # noqa: F401
 from app.domain_model.vocabulary import (
     GRAPH_SCHEMA_VERSION,
     BloomLevel,
@@ -14,6 +17,7 @@ from app.domain_model.vocabulary import (
     RelationshipKind,
     VersionStatus,
 )
+from app.notifications import models as notification_models  # noqa: F401
 
 EXPECTED_TABLES = {
     "subjects",
@@ -27,6 +31,13 @@ EXPECTED_TABLES = {
     "kg_layouts",
     "kg_node_positions",
     "kg_edit_history",
+}
+expected_task_7 = {
+    "reviews",
+    "audit_log",
+    "outbox_events",
+    "jobs",
+    "notifications",
 }
 
 # The enums of the V2GraphSave contract, copied from the frontend's JSON Schema.
@@ -54,7 +65,12 @@ def constraint(table_name, name):
 
 
 def test_domain_tables_registered():
-    assert EXPECTED_TABLES == set(Base.metadata.tables)
+    assert EXPECTED_TABLES <= set(Base.metadata.tables)
+
+
+def test_task_7_tables_registered_in_the_same_metadata():
+    assert expected_task_7 <= set(Base.metadata.tables)
+    assert set(Base.metadata.tables) == EXPECTED_TABLES | expected_task_7  # nothing else
 
 
 def test_vocabularies_match_the_v2_contract():
@@ -137,3 +153,46 @@ def test_versions_and_history_are_unique_per_draft():
 def test_draft_current_version_is_created_after_both_tables():
     fk = constraint("kg_drafts", "fk_kg_drafts_current_version")
     assert fk.use_alter is True
+
+
+# --- Step 7 ---------------------------------------------------------------------------
+def index(table_name, name):
+    return next(i for i in table(table_name).indexes if i.name == name)
+
+
+def test_task_7_indexes():
+    cols = {
+        ("audit_log", "ix_audit_target"): ["target_type", "target_id"],
+        ("audit_log", "ix_audit_actor_at"): ["actor_id", "at"],
+        ("outbox_events", "ix_outbox_pending"): ["created_at"],
+        ("jobs", "ix_jobs_creator_status"): ["created_by", "status"],
+        ("notifications", "ix_notifications_inbox"): ["user_id", "read_at", "created_at"],
+        ("reviews", "ix_reviews_version_id"): ["version_id"],
+    }
+    for (t, name), expected in cols.items():
+        assert [c.name for c in index(t, name).columns] == expected, name
+    where = index("outbox_events", "ix_outbox_pending").dialect_options["postgresql"]["where"]
+    assert str(where) == "status = 'pending'"
+
+
+def test_reviews_reference_one_exact_version_without_cascade():
+    (fk,) = table("reviews").foreign_key_constraints
+    assert [e.target_fullname for e in fk.elements] == ["kg_versions.id"]
+    assert fk.ondelete == "RESTRICT"
+
+
+def test_identity_columns_have_no_user_foreign_keys_yet():
+    for t, col in [
+        ("reviews", "reviewer_id"),
+        ("audit_log", "actor_id"),
+        ("jobs", "created_by"),
+        ("notifications", "user_id"),
+    ]:
+        assert not table(t).columns[col].foreign_keys, (t, col)
+    assert not table("jobs").columns["result_id"].foreign_keys  # generic result reference
+
+
+def test_audit_log_uses_a_bigint_identity_key():
+    pk = table("audit_log").columns["id"]
+    assert pk.primary_key and pk.identity is not None
+    assert str(pk.type) == "BIGINT"

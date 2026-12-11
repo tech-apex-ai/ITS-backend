@@ -77,6 +77,13 @@ class VersionStatus(StrEnum):
     PUBLISHED = "published"
 
 
+class ReviewDecision(StrEnum):
+    """Outcome of one review of one specific KG version (reviews.decision)."""
+
+    APPROVED = "approved"
+    REJECTED = "rejected"
+
+
 class ChangeType(StrEnum):
     """What an accepted edit changed (kg_edit_history.change_type)."""
 
