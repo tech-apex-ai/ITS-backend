@@ -24,6 +24,12 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["services/api"]
 testpaths = ["tests"]
+# Database tests are opt-in: `uv run pytest -m integration` (needs PostgreSQL, its_test).
+# The default run (and CI) needs no database.
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs a live PostgreSQL test database (its_test)",
+]
 
 [tool.ruff]
 line-length = 100
